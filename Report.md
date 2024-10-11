@@ -23,7 +23,7 @@ The new feature integrates seamlessly into the existing structure by following t
 * Meal: The main data model for representing meals, which has been expanded to accommodate user-defined meals with added complexity and affordability properties.
 <p>
 
-**User Stories**
+**New Feature Implementation**
 <p>
 The AddMealScreen uses a form-based approach for user input. Key elements include:
 
