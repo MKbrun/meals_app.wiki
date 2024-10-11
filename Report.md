@@ -1,53 +1,47 @@
 ## Project
 <p>
-This mobile app was developed as part of a new feature enhancement for a meal-planning application. The project’s goal was to allow users to add custom meals directly from within the app.
+This mobile app was developed as part of a new feature enhancement for a meal-planning application. The focus of the recent update was to introduce a search functionality that enables users to find meals based on their title or ingredients.
 <p>
 
 **App Architecture**
 <p>
-The meal-planning app follows a stateful architecture using Flutter, structured around screens that help users browse, select, and add meals. The app uses StatefulWidget and StatelessWidget components for its UI and state management.
+The app follows a stateful architecture using Flutter, with well-organized modular components across screens, models, and widgets. The key components are structured into folders: screens, models, widgets, and data.
 
-The app already featured a browsing experience where users could view meals by categories or favorites. In this enhancement, a new screen and flow were added to allow users to create custom meals. The updated flow is as follows:
-
-1. HomeScreen: Displays categories and favorite meals.
-2. MealDetailsScreen: Shows detailed information about a selected meal, including ingredients and steps.
-3. AddMealScreen: A new screen where users can fill out a form to add a meal, including the meal's name, category, ingredients, preparation steps, and additional properties.
+1. TabsScreen: Acts as the main navigation point, managing transitions between the categories and favorites.
+2. MealsScreen: Displays the meals under selected categories and includes a search bar for filtering meals.
+3. MealSearchDelegate: Implements the search functionality where users can search for meals based on title or ingredients.
+4. MealDetailsScreen: Displays the detailed information of a selected meal, including ingredients and steps.
 <p>
 
 **Code Structure**
 <p>
-The new feature integrates seamlessly into the existing structure by following the modular design approach used throughout the app. The main components are as follows:
+The search feature and its associated files are integrated seamlessly into the existing app architecture. Below is the breakdown of the key files:
 
-* TabsScreen: Manages navigation between the Categories, Favorites, and the new Add Meal screen.
-* AddMealScreen: This new screen contains a form that allows users to input details for a new meal, such as title, category, ingredients, steps, image, and dietary preferences.
-* Meal: The main data model for representing meals, which has been expanded to accommodate user-defined meals with added complexity and affordability properties.
+* data/dummy_data.dart: Contains the dummy data used for meals and categories.
+* models/meal.dart & category.dart: Defines the structure of Meal and Category models used throughout the app.
+* screens/meals.dart: Contains the MealsScreen which displays available meals and implements the search bar for filtering through meals.
+* widgets/meal_search_delegate.dart: Implements the MealSearchDelegate class, handling the search logic and displaying filtered results.
+* widgets/meal_item.dart & meal_item_trait.dart: Manages individual meal display and meal attributes (like complexity and affordability) within lists.
 <p>
 
 **New Feature Implementation**
 <p>
-The AddMealScreen uses a form-based approach for user input. Key elements include:
+The search feature was added via the MealSearchDelegate, enabling users to search meals by title or ingredients. Key elements include:
 
-* Title: A TextField for entering the meal’s name.
-* Category: A dropdown menu allowing users to select one or more categories.
-* Image Picker: Integrates with the device's image library for uploading a meal photo.
-* Ingredients & Steps: Multi-item input fields for listing ingredients and preparation steps.
-* Additional Meal Attributes: Includes toggles and dropdowns for complexity, affordability, and dietary preferences (e.g., isGlutenFree, isLactoseFree, isVegan, isVegetarian).
+* Search Bar: Available from the app's navigation bar on the MealsScreen. The search icon triggers the search functionality.
+* Real-time Filtering: As users type in the search bar, meals are dynamically filtered based on the title or ingredients.
+* Meal Search Results: The filtered list of meals is displayed as suggestions while typing, and the user can tap on a meal to view its detailed information.
 <p>
 
 **User Stories**
 <p>
 
-* As a user, I want to create a new meal by entering its title, selecting its category, adding ingredients, steps, and other details, so I can expand my meal options.
-* As a user, I want the ability to upload an image from my device for my new meal.
-* As a user, I want to input additional attributes like the meal's preparation time, complexity, and dietary filters (e.g., gluten-free, vegan).
-* As a user, I want an intuitive form submission process where I can see errors if required fields are missing.
+* As a user, I want to search for meals by title or ingredients so that I can quickly find relevant recipes.
+* As a user, I want to see real-time search suggestions while typing so that I can get instant results.
+* As a user, I want to navigate to the detailed view of a meal from the search results to see its ingredients and steps.
 <p>
 
 ## Work Process
 <p>
-This feature was implemented as part of a collaborative group assignment, where the group discussed potential new features for the app. After brainstorming and analyzing user needs, the addition of a custom meal feature was chosen as the most impactful enhancement. Key challenges included implementing the image picker, managing state across the meal creation form, and integrating the new meal entry into the existing data structure.
-<p>
-
-<p>
-Henrik and Mats worked together on developing and implementing the feature. After completing the Udemy course, we focused on making the app's navigation user-friendly, ensuring seamless integration of the new "Add Meal" screen with existing functionality. A significant part of the work was making sure that the custom meals were displayed in the proper categories and that they persisted in the app's state.
+This feature was implemented as part of a collaborative group assignment, where the group discussed potential new features for the app. After brainstorming and analyzing user needs, we identified the need for an efficient meal search feature. This required refactoring the MealsScreen to include a search bar and developing the MealSearchDelegate to handle the search logic.
 <p>
