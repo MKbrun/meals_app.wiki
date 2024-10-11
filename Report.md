@@ -49,5 +49,5 @@ This feature was implemented as part of a collaborative group assignment, where 
 <p>
 
 <p>
-Henrik and Mats worked together on developing and testing the feature. After completing the Udemy course, we focused on making the app's navigation user-friendly, ensuring seamless integration of the new "Add Meal" screen with existing functionality. A significant part of the work was making sure that the custom meals were displayed in the proper categories and that they persisted in the app's state.
+Henrik and Mats worked together on developing and implementing the feature. After completing the Udemy course, we focused on making the app's navigation user-friendly, ensuring seamless integration of the new "Add Meal" screen with existing functionality. A significant part of the work was making sure that the custom meals were displayed in the proper categories and that they persisted in the app's state.
 <p>
